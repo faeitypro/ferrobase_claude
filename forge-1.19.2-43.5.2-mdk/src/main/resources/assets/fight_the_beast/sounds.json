@@ -1,0 +1,8 @@
+{
+  "alarm_detector": {
+    "subtitles": "sounds.technological_cities.alarm_detector",
+    "sounds": [
+      "technological_cities:alarm_detector"
+    ]
+  }
+}

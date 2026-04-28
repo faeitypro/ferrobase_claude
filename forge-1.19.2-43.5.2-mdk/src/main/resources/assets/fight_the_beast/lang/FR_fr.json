@@ -1,0 +1,23 @@
+{
+  "item.technological_cities.fps": "FPS",
+  "item.technological_cities.item_test": "Item de test",
+  "item.technological_cities.seconditem_test": "Seconde item de test",
+  "item.technological_cities.tellurium_ingot": "Lingot de tellure",
+  "item.technological_cities.raw_lead": "Plomb brute",
+  "item.technological_cities.lead_ingot": "Lingot de plomb",
+  "item.technological_cities.raw_lead_plate": "Plaque de plomb brute",
+  "item.technological_cities.reinforced_lead_plate": "Plaque de plomb renforcé",
+  "item.technological_cities.armored_lead_safe": "Coffre de plomb renforcé",
+
+  "block.technological_cities.tellurium_block": "Block de tellure",
+  "block.technological_cities.lead_ore": "Minerais de plomb",
+  "block.technological_cities.lead_block": "Block de plomb",
+  "block.technological_cities.camera": "Caméra",
+  "block.technological_cities.alarm": "Alarm",
+  "block.technological_cities.multiblock_block": "Multiblock de test",
+
+  "sounds.technological_cities.alarm": "alarm detector",
+
+
+  "creativetab.technological_cities": "menu créatif cité technologique"
+}

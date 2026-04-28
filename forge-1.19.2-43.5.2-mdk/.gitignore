@@ -1,0 +1,38 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# gradle
+build
+.gradle
+
+# other
+eclipse
+run/config
+run/crash-reports
+run/defaultconfigs
+run/logs
+run/mods
+run/saves
+run/world
+run/banned-ips.json
+run/banned-players.json
+run/options.txt
+run/server.dat
+run/usercache.json
+run/usernamecache.json
+run/whitelist.json
+
+# Files from Forge MDK
+forge*changelog.txt

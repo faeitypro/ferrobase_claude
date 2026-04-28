@@ -1,0 +1,7 @@
+{
+    "variants": {
+        "":{
+          "model": "fight_the_beast:block/mana_detector"
+        }
+    }
+}
