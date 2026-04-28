@@ -1,0 +1,38 @@
+# eclipse
+bin
+forge-1.19.2-43.5.2-mdk/*.launch
+forge-1.19.2-43.5.2-mdk/.settings
+forge-1.19.2-43.5.2-mdk/.metadata
+forge-1.19.2-43.5.2-mdk/.classpath
+forge-1.19.2-43.5.2-mdk/.project
+
+# idea
+forge-1.19.2-43.5.2-mdk/out
+forge-1.19.2-43.5.2-mdk/*.ipr
+forge-1.19.2-43.5.2-mdk/*.iws
+forge-1.19.2-43.5.2-mdk/*.iml
+forge-1.19.2-43.5.2-mdk/.idea
+
+# gradle
+forge-1.19.2-43.5.2-mdk/build
+forge-1.19.2-43.5.2-mdk/.gradle
+
+# other
+forge-1.19.2-43.5.2-mdk/eclipse
+forge-1.19.2-43.5.2-mdk/run/config
+forge-1.19.2-43.5.2-mdk/run/crash-reports
+forge-1.19.2-43.5.2-mdk/run/defaultconfigs
+forge-1.19.2-43.5.2-mdk/run/logs
+forge-1.19.2-43.5.2-mdk/run/mods
+forge-1.19.2-43.5.2-mdk/run/saves
+forge-1.19.2-43.5.2-mdk/run/world
+forge-1.19.2-43.5.2-mdk/run/banned-ips.json
+forge-1.19.2-43.5.2-mdk/run/banned-players.json
+forge-1.19.2-43.5.2-mdk/run/options.txt
+forge-1.19.2-43.5.2-mdk/run/server.dat
+forge-1.19.2-43.5.2-mdk/run/usercache.json
+forge-1.19.2-43.5.2-mdk/run/usernamecache.json
+forge-1.19.2-43.5.2-mdk/run/whitelist.json
+
+# Files from Forge MDK
+forge-1.19.2-43.5.2-mdk/forge*changelog.txt
