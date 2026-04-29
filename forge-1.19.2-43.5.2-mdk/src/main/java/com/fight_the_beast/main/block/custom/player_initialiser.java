@@ -1,7 +1,9 @@
 package com.fight_the_beast.main.block.custom;
 
 
+import com.fight_the_beast.main.animation.AnimationController;
 import com.fight_the_beast.main.database.DatabaseManager;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -39,13 +41,28 @@ public class player_initialiser extends Block {
             String playerName = player.getName().getString();
             String uuidTag = player.getUUID().toString();
 
+            /*AnimationController renderer = new AnimationController();
+            //renderer.render();
+            //Minecraft.getInstance().getEntityRenderDispatcher().playerRenderers.put(
+                    "default",
+                    new AnimationController(ctx, false)
+            );*/
+
             if(!DatabaseManager.get_player_exists_by_uuid(uuidTag)) {
                 DatabaseManager.player_add_at_first_login(uuidTag, playerName);
                 player.sendSystemMessage(Component.literal("Player initialised."));
+                //var test = player.serializeNBT();
+                //player.sendSystemMessage(Component.literal(String.valueOf(test)));
             }
+            else {player.sendSystemMessage(Component.literal("player already initialised"));
+                //var test = player.serializeNBT();
+                /*player.sendSystemMessage(Component.literal(String.valueOf(test)))*/;}
         }
+
         return InteractionResult.SUCCESS;
+
     }
+
 
 
 }

@@ -5,6 +5,7 @@ import com.fight_the_beast.main.block.Basic_block;
 import com.fight_the_beast.main.database.DatabaseManager;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -44,6 +45,7 @@ public class fight_the_beast
 
     public fight_the_beast(FMLJavaModLoadingContext context)
     {
+        //EntityModel.init();
         DatabaseManager.init();
         IEventBus modEventBus = context.getModEventBus();
 
