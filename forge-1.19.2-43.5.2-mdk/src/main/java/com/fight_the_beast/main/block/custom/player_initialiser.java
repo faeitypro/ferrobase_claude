@@ -2,6 +2,7 @@ package com.fight_the_beast.main.block.custom;
 
 
 import com.fight_the_beast.main.animation.AnimationController;
+import com.fight_the_beast.main.client.ClientGUIInterraction;
 import com.fight_the_beast.main.database.DatabaseManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -13,6 +14,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.client.event.RenderPlayerEvent;
 
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
@@ -33,6 +35,10 @@ public class player_initialiser extends Block {
 //    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 //        builder.add();
 //    }
+    public class AnimationState {
+        public static boolean active = false;
+        public static long endTime = 0;
+    }
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
@@ -40,13 +46,10 @@ public class player_initialiser extends Block {
         if (!level.isClientSide) {
             String playerName = player.getName().getString();
             String uuidTag = player.getUUID().toString();
+            AnimationState.active = true;
+            AnimationState.endTime = System.currentTimeMillis() + 2000; // 2 sec
 
-            /*AnimationController renderer = new AnimationController();
-            //renderer.render();
-            //Minecraft.getInstance().getEntityRenderDispatcher().playerRenderers.put(
-                    "default",
-                    new AnimationController(ctx, false)
-            );*/
+
 
             if(!DatabaseManager.get_player_exists_by_uuid(uuidTag)) {
                 DatabaseManager.player_add_at_first_login(uuidTag, playerName);
@@ -57,12 +60,10 @@ public class player_initialiser extends Block {
             else {player.sendSystemMessage(Component.literal("player already initialised"));
                 //var test = player.serializeNBT();
                 /*player.sendSystemMessage(Component.literal(String.valueOf(test)))*/;}
-        }
 
+        }
         return InteractionResult.SUCCESS;
 
     }
-
-
 
 }
