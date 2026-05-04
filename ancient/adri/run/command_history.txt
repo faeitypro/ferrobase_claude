@@ -1,0 +1,2 @@
+/gamemode creative
+/give Dev fight_the_beast:portal_core
