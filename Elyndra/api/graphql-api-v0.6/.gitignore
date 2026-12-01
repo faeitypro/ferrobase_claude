@@ -1,0 +1,10 @@
+/target
+.env
+/.github
+/data
+/logs
+/certs
+/dist
+*.db
+*.db-wal
+*.db-shm

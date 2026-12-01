@@ -1,0 +1,68 @@
+# Démarrage :  cp .env.example .env  puis  docker compose up -d --build
+# Avec MySQL fourni :  docker compose --profile mysql up -d
+#   (dans .env : DB_AUTH_URL=mysql://api:MOT_DE_PASSE@mysql:3306/api_auth
+#                DB_DATA_URL=mysql://api:MOT_DE_PASSE@mysql:3306/api_data
+#    avec MOT_DE_PASSE = la valeur de MYSQL_PASSWORD ci-dessous)
+# Panel d'administration : http://127.0.0.1:39517 sur la machine qui héberge Docker (jamais exposé ailleurs).
+# Nécessite Docker Compose 2.20 ou plus (depends_on ... required: false).
+services:
+  api:
+    build: .
+    image: graphql-api:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      # Dans le conteneur le panel écoute sur 0.0.0.0 ; le port n'est publié que sur 127.0.0.1 de l'hôte.
+      PANEL_HOST: 0.0.0.0
+      PANEL_ALLOW_NON_LOCAL: "true"
+    ports:
+      - "${PORT:-8443}:${PORT:-8443}"
+      - "127.0.0.1:${PANEL_PORT:-39517}:${PANEL_PORT:-39517}"
+    # Volumes nommés : Docker leur donne les bons droits (un dossier créé par Docker appartiendrait à root
+    # et l'utilisateur non-root du conteneur ne pourrait pas y écrire). Logs : docker compose logs -f api
+    volumes:
+      - api-data:/app/data
+      - api-logs:/app/logs
+      - api-certs:/app/certs
+    # Si le profil « mysql » est actif, l'API attend que MySQL soit prêt (sinon cette ligne est ignorée).
+    depends_on:
+      mysql:
+        condition: service_healthy
+        required: false
+    # Durcissement : système de fichiers en lecture seule (seuls les volumes ci-dessus sont inscriptibles),
+    # aucune capacité Linux, pas d'élévation de privilèges.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # Limites de ressources (décommente et ajuste selon ta machine) :
+    # mem_limit: 512m
+    # cpus: 1.0
+
+  mysql:
+    profiles: ["mysql"]
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-changeme-root}
+      MYSQL_USER: ${MYSQL_USER:-api}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-apipass}
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./docker/mysql-init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+
+volumes:
+  api-data:
+  api-logs:
+  api-certs:
+  mysql-data:
